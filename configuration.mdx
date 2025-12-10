@@ -1,0 +1,159 @@
+---
+title: Configuration Options
+description: Learn how to customize bbd cbbkkr with configuration files, environment variables, and command-line flags.
+---
+
+## Overview
+
+Customize bbd cbbkkr to fit your workflow. You configure the tool using a combination of configuration files, environment variables, and command-line flags. The tool follows this precedence order: command-line flags override environment variables, which override the configuration file.
+
+```mermaid
+graph TD
+    A[CLI Flags] -->|Highest priority| B[Applied]
+    C[Environment Variables] --> B
+    D[Config File] -->|Lowest priority| B
+```
+
+<Callout kind="info">
+  Start with a configuration file for persistent settings, then override specific values with environment variables or flags as needed.
+</Callout>
+
+## Configuration File Structure
+
+Create a configuration file named `cbbkkr.config.json` or `cbbkkr.config.yaml` in your project root. The file supports JSON and YAML formats.
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "apiKey": "your-api-key-here",
+  "endpoint": "https://api.example.com/v1",
+  "logLevel": "info",
+  "concurrency": 5,
+  "retries": 3
+}
+```
+
+```yaml
+apiKey: your-api-key-here
+endpoint: https://api.example.com/v1
+logLevel: info
+concurrency: 5
+retries: 3
+```
+</CodeGroup>
+
+## Environment Variables
+
+Set environment variables to override config file values. Use the `CBBKKR_` prefix followed by the uppercase key name.
+
+<Tabs>
+  <Tab title="Bash/macOS/Linux" icon="terminal">
+    ```bash
+    export CBBKKR_API_KEY=your-api-key-here
+    export CBBKKR_ENDPOINT=https://api.example.com/v1
+    export CBBKKR_LOG_LEVEL=debug
+    bbd-cbbkkr run
+    ```
+  </Tab>
+  <Tab title="Windows (PowerShell)" icon="monitor">
+    ```powershell
+    $env:CBBKKR_API_KEY="your-api-key-here"
+    $env:CBBKKR_ENDPOINT="https://api.example.com/v1"
+    $env:CBBKKR_LOG_LEVEL="debug"
+    bbd-cbbkkr run
+    ```
+  </Tab>
+  <Tab title="Windows (CMD)" icon="monitor">
+    ```cmd
+    set CBBKKR_API_KEY=your-api-key-here
+    set CBBKKR_ENDPOINT=https://api.example.com/v1
+    set CBBKKR_LOG_LEVEL=debug
+    bbd-cbbkkr run
+    ```
+  </Tab>
+</Tabs>
+
+## Command-Line Flags
+
+Pass flags directly when running the tool for one-off overrides.
+
+<Steps>
+  <Step title="Basic Usage" icon="terminal">
+    Run with essential flags:
+    ```bash
+    bbd-cbbkkr run --api-key your-api-key-here --endpoint https://api.example.com/v1
+    ```
+  </Step>
+  <Step title="Advanced Flags" icon="settings">
+    Combine multiple flags:
+    ```bash
+    bbd-cbbkkr run \
+      --api-key your-api-key-here \
+      --log-level debug \
+      --concurrency 10 \
+      --retries 5
+    ```
+  </Step>
+</Steps>
+
+## Common Configurations
+
+Use these presets for typical use cases.
+
+<Columns cols={3}>
+  <Card title="Development" icon="code" href="#">
+    High logging, local endpoint.
+  </Card>
+  <Card title="Production" icon="rocket" href="#">
+    Minimal logging, production endpoint.
+  </Card>
+  <Card title="High Throughput" icon="zap" href="#">
+    Increased concurrency and retries.
+  </Card>
+</Columns>
+
+| Option          | CLI Flag             | Env Var             | Default | Description                          |
+|-----------------|----------------------|---------------------|---------|--------------------------------------|
+| `apiKey`        | `--api-key`          | `CBBKKR_API_KEY`    | none    | Authentication key                   |
+| `endpoint`      | `--endpoint`         | `CBBKKR_ENDPOINT`   | `/v1`   | API base URL                         |
+| `logLevel`      | `--log-level`        | `CBBKKR_LOG_LEVEL`  | `info`  | Logging verbosity (`debug`, `info`) |
+| `concurrency`   | `--concurrency`      | `CBBKKR_CONCURRENCY`| `5`     | Parallel operations                  |
+| `retries`       | `--retries`          | `CBBKKR_RETRIES`    | `3`     | Retry attempts on failure            |
+
+## Advanced Customization
+
+<Expandable title="Custom Plugins" default-open="false">
+  Extend bbd cbbkkr with plugins. Add a `plugins` array to your config file.
+
+  ```json
+  {
+    "plugins": [
+      {
+        "name": "custom-logger",
+        "path": "./plugins/logger.js"
+      }
+    ]
+  }
+  ```
+
+  Load plugins dynamically via `--plugin-path ./plugins`.
+</Expandable>
+
+<Expandable title="Validation Schema" default-open="false">
+  Define a JSON schema for validation. Place `schema.json` next to your config:
+
+  ```json
+  {
+    "type": "object",
+    "properties": {
+      "concurrency": { "type": "integer", "minimum": 1, "maximum": 50 }
+    }
+  }
+  ```
+
+  The tool validates automatically on startup.
+</Expandable>
+
+<Callout kind="tip">
+  Validate your config with `bbd-cbbkkr validate` before running production jobs.
+</Callout>

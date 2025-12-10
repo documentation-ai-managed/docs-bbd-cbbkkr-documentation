@@ -1,0 +1,164 @@
+---
+title: Command Reference
+description: A detailed guide to all available commands in bbd cbbkkr, including syntax, options, and examples.
+---
+
+## Overview
+
+bbd cbbkkr provides a set of powerful CLI commands to manage your projects efficiently. You access these commands through the `cbbkkr` binary installed via npm or direct download. Start by running `cbbkkr --help` to see all available options.
+
+<Columns cols={3}>
+  <Card title="Init" icon="sparkles" href="#">
+    Initialize a new project with boilerplate.
+  </Card>
+  <Card title="Build" icon="package" href="#">
+    Compile assets for production deployment.
+  </Card>
+  <Card title="Serve" icon="play" href="#">
+    Start a local development server.
+  </Card>
+</Columns>
+
+## Command Syntax and Flags
+
+All commands follow the pattern `cbbkkr <command> [options] [arguments]`. Use `--help` after any command for detailed usage, such as `cbbkkr build --help`.
+
+Common flags apply globally:
+
+| Flag | Description | Example |
+|------|-------------|---------|
+| `--verbose` or `-v` | Enable verbose logging | `cbbkkr build -v` |
+| `--config <path>` or `-c` | Specify config file path | `cbbkkr init -c ./my-config.json` |
+| `--dry-run` | Simulate without changes | `cbbkkr deploy --dry-run` |
+| `--version` or `-V` | Show version | `cbbkkr -V` |
+
+<Callout kind="tip">
+  Chain flags for efficiency, like `cbbkkr build -v -c config.json`.
+</Callout>
+
+## Essential Commands
+
+Use the following commands for core workflows. Each includes syntax, options, and examples.
+
+<Tabs>
+  <Tab title="Init" icon="sparkles">
+    Create a new project scaffold.
+
+    **Syntax:** `cbbkkr init [project-name] [options]`
+
+    <CodeGroup tabs="Basic,With Template">
+      ```bash
+      cbbkkr init my-app
+      ```
+      ```bash
+      cbbkkr init my-app --template react
+      ```
+    </CodeGroup>
+
+    Options:
+    - `--template <name>`: Use a starter template (react, vue, vanilla)
+    - `--force`: Overwrite existing files
+  </Tab>
+
+  <Tab title="Build" icon="package">
+    Bundle assets for production.
+
+    **Syntax:** `cbbkkr build [options]`
+
+    <CodeGroup tabs="Default,Minified">
+      ```bash
+      cbbkkr build
+      ```
+      ```bash
+      cbbkkr build --minify --out-dir dist/
+      ```
+    </CodeGroup>
+
+    Outputs to `./dist` by default. Use `--watch` for development rebuilds.
+  </Tab>
+
+  <Tab title="Serve" icon="play">
+    Launch a local server.
+
+    **Syntax:** `cbbkkr serve [options]`
+
+    ```bash
+    cbbkkr serve --port 3000 --open
+    ```
+
+    Options:
+    - `--port <number>`: Server port (default: 8080)
+    - `--open`: Open browser automatically
+    - `--static`: Serve static files only
+  </Tab>
+
+  <Tab title="Deploy" icon="upload-cloud">
+    Deploy to a hosting provider.
+
+    **Syntax:** `cbbkkr deploy [options]`
+
+    <CodeGroup tabs="Netlify,Vercel">
+      ```bash
+      cbbkkr deploy --provider netlify --token YOUR_NETLIFY_TOKEN
+      ```
+      ```bash
+      cbbkkr deploy --provider vercel --project my-app
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Practical Examples
+
+Follow these steps to set up and deploy a project:
+
+<Steps>
+  <Step title="Initialize" icon="sparkles">
+    ```bash
+    cbbkkr init my-site --template vanilla
+    cd my-site
+    ```
+  </Step>
+  <Step title="Develop" icon="edit">
+    Edit `src/index.js` and run:
+    ```bash
+    cbbkkr serve -p 3000
+    ```
+  </Step>
+  <Step title="Build" icon="package">
+    ```bash
+    cbbkkr build -v
+    ```
+  </Step>
+  <Step title="Deploy" icon="upload-cloud">
+    ```bash
+    cbbkkr deploy --provider netlify --token YOUR_NETLIFY_TOKEN
+    ```
+  </Step>
+</Steps>
+
+## Best Practices
+
+- Always use `--dry-run` before deploying to preview changes.
+- Store tokens securely; never commit them to version control.
+- Customize via config file: Create `cbbkkr.config.json` with build options.
+
+<Expandable title="Advanced Configuration" default-open="false">
+  Example config:
+
+  ```json
+  {
+    "build": {
+      "minify": true,
+      "outDir": "dist"
+    },
+    "serve": {
+      "port": 3000
+    }
+  }
+  ```
+</Expandable>
+
+<Callout kind="alert">
+  Update `cbbkkr` regularly: `npm update -g cbbkkr`.
+</Callout>

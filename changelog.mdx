@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Track the evolution of bbd cbbkkr with release notes for each version, highlighting new features and fixes.
+---
+
+## Overview
+
+Stay current with bbd cbbkkr, your essential CLI tool for secure data backups and restores. Review release notes below to see new capabilities, performance gains, and resolved issues. Upgrade regularly to benefit from the latest enhancements.
+
+<Callout kind="info">
+  Check the [installation guide](/docs/installation) for upgrade instructions. Report issues on GitHub.
+</Callout>
+
+## v1.2.0 (2024-10-15)
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added multi-cloud support for AWS S3 and Google Cloud Storage.
+- Introduced incremental backup mode to reduce storage costs.
+
+## Improvements
+
+- Optimized restore performance by 40% for large datasets.
+- Enhanced logging with structured JSON output for easier parsing.
+
+## Bug Fixes
+
+- Fixed race condition during concurrent backup operations.
+- Resolved path resolution issues on Windows systems.
+
+</Update>
+
+## v1.1.0 (2024-09-20)
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Support for encrypted backups using AES-256.
+- Added dry-run mode to preview operations without changes.
+
+## Improvements
+
+- Reduced memory usage during archive creation.
+
+## Bug Fixes
+
+- Corrected error handling for invalid configuration files.
+- Fixed progress bar display in non-interactive terminals.
+
+</Update>
+
+## v1.0.0 (2024-08-10)
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature"]}>
+
+## Initial Release
+
+- Core backup and restore functionality for local and remote storage.
+- Configuration via YAML files with environment variable overrides.
+- Progress tracking and resumable operations.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade bbd cbbkkr and migrate your configurations.
+
+<Steps>
+  <Step title="Update Package" icon="download">
+
+    Use your package manager to install the latest version.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install -g bbd-cbbkkr@latest
+      ```
+      ```bash
+      yarn global add bbd-cbbkkr@latest
+      ```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Review Changes" icon="settings">
+
+    Check the release notes above for breaking changes, such as updated config schema in v1.2.0.
+
+  </Step>
+  <Step title="Test Backup" icon="check-circle">
+
+    Run a dry-run backup to verify compatibility:
+
+    ```bash
+    bbd-cbbkkr backup --config your-config.yaml --dry-run
+    ```
+
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="npm Users" icon="package">
+    Verify installation:
+
+    ```bash
+    bbd-cbbkkr --version
+    ```
+  </Tab>
+  <Tab title="yarn Users" icon="package">
+    Check global packages:
+
+    ```bash
+    yarn global list | grep bbd-cbbkkr
+    ```
+  </Tab>
+</Tabs>
+
+## Future Roadmap
+
+Explore upcoming enhancements.
+
+<Columns cols={2}>
+  <Card title="v1.3.0" icon="zap" href="/docs/roadmap">
+    Real-time monitoring dashboard and alerting integration.
+  </Card>
+  <Card title="v2.0.0" icon="rocket" href="/docs/roadmap">
+    Kubernetes-native support and zero-downtime restores.
+  </Card>
+</Columns>
+
+<Expandable title="Full Version History" default-open="false">
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.2.0  | 2024-10-15 | Multi-cloud, incremental backups |
+| v1.1.0  | 2024-09-20 | Encryption, dry-run mode     |
+| v1.0.0  | 2024-08-10 | Initial release              |
+
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to releases on GitHub to get notified of new versions. Use `{CBD_CBBKKR_VERSION}` environment variable for pinning.
+</Callout>

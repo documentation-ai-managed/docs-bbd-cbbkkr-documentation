@@ -1,0 +1,143 @@
+---
+title: Quickstart Guide
+description: Get started with bbd cbbkkr in minutes, including installation instructions and your first command.
+---
+
+## Overview
+
+Start using bbd cbbkkr, the powerful command-line tool for streamlining your development workflows. Follow these steps to install it, run your first command, and verify the setup. You complete the process in under five minutes on most systems.
+
+<Callout kind="info">
+  bbd cbbkkr requires Node.js `{version >= 18}`. Download the latest LTS version from [nodejs.org](https://nodejs.org) if needed.
+</Callout>
+
+## System Requirements
+
+Ensure your environment meets these minimum specs before installation:
+
+| Requirement       | Minimum Version          |
+|-------------------|--------------------------|
+| Node.js           | 18.x or higher           |
+| npm or yarn       | 9.x or higher            |
+| Operating System  | macOS 11+, Windows 10+, Linux (glibc 2.28+) |
+| Disk Space        | 50 MB free               |
+| RAM               | 2 GB available           |
+
+## Installation
+
+Choose your preferred package manager. All methods install the global `{bbd-cbbkkr}` CLI command.
+
+<Tabs>
+  <Tab title="npm" icon="package">
+    Run this command in your terminal:
+    
+    ```bash
+    npm install -g @bbd/cbbkkr
+    ```
+  </Tab>
+  
+  <Tab title="yarn" icon="package">
+    Use yarn for faster installation:
+    
+    ```bash
+    yarn global add @bbd/cbbkkr
+    ```
+  </Tab>
+  
+  <Tab title="Homebrew" icon="apple">
+    On macOS or Linux with Homebrew:
+    
+    ```bash
+    brew install bbd/tap/cbbkkr
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Verify installation with `bbd-cbbkkr --version`. You see output like `{v2.1.0}` if successful.
+</Callout>
+
+## Run Your First Command
+
+Follow these steps to initialize a new project and generate a configuration file.
+
+<Steps>
+  <Step title="Create a Project Directory" icon="folder">
+    Navigate to your workspace and create a new folder:
+    
+    ```bash
+    mkdir my-bbd-project && cd my-bbd-project
+    ```
+  </Step>
+  
+  <Step title="Initialize bbd cbbkkr" icon="zap">
+    Run the init command with your project details:
+    
+    <CodeGroup tabs="Default,Custom">
+      ```bash
+      bbd-cbbkkr init
+      ```
+      
+      ```bash
+      bbd-cbbkkr init --name "My App" --env production
+      ```
+    </CodeGroup>
+    
+    This generates a `{bbd.config.json}` file.
+  </Step>
+  
+  <Step title="Verify Setup" icon="check-circle">
+    Test the configuration:
+    
+    ```bash
+    bbd-cbbkkr check
+    ```
+    
+    Expect output confirming all checks passed, like:
+    
+    ```
+    ✅ Config valid
+    ✅ Environment ready
+    ✅ Dependencies installed
+    ```
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore core features to build on your setup.
+
+<Columns cols={3}>
+  <Card title="Build Commands" icon="hammer" href="/docs/build">
+    Compile and bundle your assets efficiently.
+  </Card>
+  
+  <Card title="Deploy Workflows" icon="upload-cloud" href="/docs/deploy">
+    Automate deployments to any platform.
+  </Card>
+  
+  <Card title="API Integration" icon="link" href="/docs/api">
+    Connect with external services seamlessly.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  
+  **Command not found?**
+  
+  - Add `{npm global bin}` to your `{PATH}` environment variable.
+  - Restart your terminal.
+  
+  **Permission errors on macOS/Linux?**
+  
+  ```bash
+  sudo npm install -g @bbd/cbbkkr
+  ```
+  
+  **Version mismatch?**
+  
+  Update with `npm update -g @bbd/cbbkkr`.
+  
+</Expandable>
+
+You now have a working bbd cbbkkr installation. Run `bbd-cbbkkr help` for all available commands.
